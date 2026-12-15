@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI connections · Waifu Desktop Companion</title>
+<meta name="description" content="How optional chat and text-to-speech work in Waifu Desktop Companion. Connect a local or cloud service, understand what it receives, and turn it off.">
+<meta name="theme-color" content="#fff9f8">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.jpg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#30233f;--body:#53495e;--accent:#803267;--line:#e4dce8;--tint:#f6f1fc;--paper:#fffdfc}
+body{margin:0;background:var(--paper);color:var(--body);font:1.045rem/1.64 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1110px,90%);margin:auto}
+a{color:var(--accent);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid #9055cc;outline-offset:4px;border-radius:3px}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap}
+header .wrap{padding:1.1rem 0}
+nav,.brand{font-size:.93rem;font-weight:650}
+nav a,.brand{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+.brand{gap:.72rem;font-size:1.03rem;letter-spacing:-.025em}
+.brand img{border-radius:12px}
+.hero{background:linear-gradient(118deg,#f4f0ff,#fff1f4 78%,#fff6ee);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:clamp(2.4rem,5vw,4.7rem) 0}
+.hero img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 14px 32px #6a325219}
+.kicker{font-size:.77rem;letter-spacing:.13em;color:var(--accent);font-weight:750;text-transform:uppercase}
+h1,h2,h3,strong,summary{color:var(--ink)}
+h1,h2,h3{line-height:1.16;letter-spacing:-.038em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,5vw,4.25rem);margin:.38rem 0 1rem}
+h2{font-size:clamp(1.7rem,3vw,2.15rem);margin-bottom:1rem}
+h3{font-size:1.25rem;letter-spacing:-.018em;margin-bottom:.7rem}
+p{margin:.65rem 0 0}
+.hero p{font-size:1.13rem;line-height:1.55;max-width:53ch}
+section{padding:2.65rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:27% 1fr;gap:5%}
+section h2{margin:0}
+section>div{min-width:0;max-width:74ch}
+section>div>:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.25rem}
+.cols p{font-size:1rem}
+.note{padding:1rem 1.2rem;background:var(--tint);border-left:4px solid #a17acd;border-radius:0 12px 12px 0;font-size:.99rem;margin-top:1.35rem}
+code{border-radius:5px;background:#f3edf5;padding:.1em .32em;color:#592b68;overflow-wrap:anywhere;font: .9em ui-monospace,Consolas,monospace}
+ol{list-style:none;counter-reset:step;padding:0;margin:0}
+li{position:relative;counter-increment:step;padding-left:2.7rem;margin-bottom:1.05rem}
+li:last-child{margin-bottom:0}
+li:before{content:counter(step);position:absolute;left:0;top:.03em;width:1.85rem;height:1.85rem;text-align:center;font-size:.9rem;line-height:1.85rem;border-radius:50%;background:#f7e5ef;color:#7f2a60;font-weight:750}
+section p+p{margin-top:1.05rem}
+details{padding:1rem 0;border-bottom:1px solid var(--line)}
+details:first-child{padding-top:0}
+details:last-child{border:0;padding-bottom:0}
+summary{cursor:pointer;font-weight:650}
+summary::marker{color:var(--accent)}
+footer .wrap{padding:2rem 0 3rem;font-size:.92rem}
+footer a{overflow-wrap:anywhere}
+@media(max-width:840px){section,.hero .wrap{grid-template-columns:1fr;gap:1.3rem}section{padding:2rem 0}.hero img{max-width:460px}.hero .wrap{padding:2rem 0}header .wrap{gap:.85rem}nav{gap:.65rem 1.1rem}.wrap{width:min(91%,680px)}}
+@media(max-width:560px){.cols{grid-template-columns:1fr;gap:1.2rem}body{font-size:1rem}.brand{font-size:.98rem}nav{font-size:.86rem;gap:.55rem .95rem}.hero p{font-size:1.05rem}footer .wrap{gap:.5rem}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="icon.jpg" width="40" height="40" alt="">Waifu Desktop Companion</a>
+<nav aria-label="Guide"><a href="#chat">Chat</a><a href="#voice">Voice</a><a href="#privacy">Privacy &amp; costs</a><a href="#help">Help</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div><div class="kicker">Player guide</div><h1>AI connections</h1>
+<p><strong>Chat and voice are optional.</strong> Waifu comes with no AI provider connected. You can use your companion, customize avatars, set timers and explore the photo studio offline.</p></div>
+<img src="waifu.png" width="920" height="430" alt="Vivi waving beside the Waifu Desktop Companion logo">
+</div></div>
+<div class="wrap">
+<section id="start"><h2>Choose a service</h2><div>
+<p>Open <strong>Settings → AI connections</strong> in Waifu. A language model writes replies. A separate text-to-speech service can read them aloud. For text chat alone, leave the voice service’s Base URL empty.</p>
+<div class="cols"><div><h3>Run it locally</h3><p>Start a compatible server on your computer or home network. Use the API address it provides. Keep the server running while you use that feature.</p></div>
+<div><h3>Use a cloud provider</h3><p>Choose a compatible service and check its prices and data policy. You may need an account and an API key. Use its HTTPS API address.</p></div></div>
+<p class="note"><strong>No setup needed for offline use.</strong> Leave both services unconfigured. You can connect either one later, or use a local service for one and a cloud provider for the other.</p>
+</div></section>
+<section id="chat"><h2>Set up chat</h2><div>
+<ol><li>Under <strong>Language model (LLM)</strong>, enter the <strong>Base URL</strong> of an OpenAI-compatible API. Include <code>/v1</code> if your service specifies it. Waifu adds <code>/models</code> and <code>/chat/completions</code> itself.</li>
+<li>Enter an <strong>API key</strong> if required. Select <strong>Test</strong> to request the model list. This checks the connection without saving your settings.</li>
+<li>Choose a listed model or enter its exact ID under <strong>Model</strong>. Select <strong>Save</strong>, then send a short message to check that the model can reply.</li></ol>
+<p class="note"><strong>Example</strong> &nbsp; If your server lists its chat endpoint as <code>http://localhost:8000/v1/chat/completions</code>, enter only <code>http://localhost:8000/v1</code>. Your server may use a different port or path.</p>
+</div></section>
+<section id="voice"><h2>Add a voice</h2><div>
+<ol><li>Under <strong>Text to speech (TTS)</strong>, enter the voice service’s <strong>Base URL</strong> and <strong>Speech path</strong> separately. The default speech path is <code>/audio/speech</code>.</li>
+<li>Enter a supported <strong>Voice</strong> and choose an <strong>Audio format</strong> your service can return. Waifu supports WAV, MP3, Opus and FLAC. Add a key if the service requires one.</li>
+<li>Select <strong>Test</strong> to request a short audio sample. Check the result, then choose <strong>Save</strong>. Your changes apply to the next spoken line.</li></ol>
+<p>For compatibility, the service needs to accept an OpenAI-style speech request with the model name <code>tts-1</code>.</p>
+</div></section>
+<section id="privacy"><h2>Privacy &amp; costs</h2><div>
+<p><strong>Chat.</strong> The language service receives your message and context that helps your companion respond. This can include recent interactions, her previous lines, mood, local time and music activity. When chat is connected, a timer ending or an interaction such as a head pat can also trigger a request, even when you haven’t typed a message. Timer labels may be included.</p>
+<p><strong>Voice.</strong> The speech service receives the text to be spoken, your voice selection and audio settings. A reply may repeat information from your message.</p>
+<p><strong>Charges.</strong> A provider may charge for requests, including tests, automatic reactions and spoken lines. Check its terms and usage limits before connecting. If you want AI processing to stay on your device, use services that run entirely on your computer and don’t forward requests.</p>
+<p><strong>API keys.</strong> Enter keys only in the app’s API key fields. Waifu sends each key to the service you configure for it. Keep keys out of URLs, screenshots and support messages.</p>
+</div></section>
+<section id="help"><h2>Help</h2><div>
+<details open><summary>How do I turn off a connection?</summary><p>Clear the service’s <strong>Base URL</strong>, select <strong>Remove key</strong> if a key is saved, then choose <strong>Save</strong>. Repeat for the other service to turn off both. Leaving the key field empty by itself keeps a previously saved key.</p></details>
+<details><summary>Why does the test fail?</summary><p>Check that the server is running, the API address is correct and the key belongs to that service. If you changed the server address, re-enter the appropriate key or remove the old one. The chat test needs a model-list endpoint.</p></details>
+<details><summary>Why does the test pass but chat or voice fails?</summary><p>A model list alone doesn’t guarantee chat compatibility. Check the model ID and support for chat completions. For voice, check the speech path, voice name and audio format. Start with a short message and check any provider usage limits.</p></details>
+<details><summary>Where can I get help?</summary><p>Email <a href="mailto:prettyschwieetgames@gmail.com">prettyschwieetgames@gmail.com</a> with your operating system, the feature you tried and the error message. Remove private details and API keys first.</p></details>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap"><strong>Pretty Schwieet Games</strong><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
